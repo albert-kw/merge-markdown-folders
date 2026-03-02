@@ -24,8 +24,8 @@ local out_root, out_resources, out_notes_prefix, out_left_import, out_right_impo
 
 -- CLI defaults
 local args = {
-  left = 'notesnook',
-  right = 'joplin mkf template',
+  left = 'left',
+  right = 'right',
   out = 'merged',
   ext = '.md',
   write = false,
@@ -60,7 +60,9 @@ do
     elseif a == '--copy-jobs' and arg[i+1] then args.copy_jobs = tonumber(arg[i+1]) or args.copy_jobs; i = i + 1
     elseif a == '--no-mtime' then args.set_mtime = false
     elseif a == '--help' then
-      print('Usage: merge_markdown_folders.lua --left LEFT --right RIGHT [--out merged] [--write] [--log-file file]')
+      print('Usage: merge_markdown_folders.lua --left LEFT --right RIGHT [--out merged]')
+      print('       [--write] [--log-file file] [--no-report]')
+      print('Defaults: --left=left  --right=right  --out=merged  --ext=.md')
       os.exit(0)
     else
       io.stderr:write('Unknown arg: ' .. tostring(a) .. '\n')
